@@ -4,6 +4,16 @@ Fast Rust MCP server (`stdio`, Streamable HTTP `serve`, and direct `cli`/`call`)
 
 > Note: CrazyDomains exposes programmatic API access via its parent company's Dreamscape Networks Reseller REST API (`https://reseller-api.ds.network/domains/v1`, sandbox `https://reseller-api.sandbox.ds.network/domains/v1`), authenticated with `Api-Request-Id` and `Api-Signature = MD5(request_id + api_key)`.
 
+See [SKILL.md](SKILL.md) for agent usage guidance and safety rules.
+
+## Installation
+
+```bash
+cargo install --git https://github.com/hongkongkiwi-ai-lab/crazydomains-domain-tools-mcp --locked
+# or build locally:
+cargo build --release
+```
+
 ## Tools
 
 Tools and action enums are dynamically filtered in `tools/list` (and enforced on `tools/call`) based on your security policy and feature filters:
@@ -62,6 +72,23 @@ crazydomains-domain-tools-mcp serve --host 0.0.0.0 --port 8080 --api-key "$CRAZY
 crazydomains-domain-tools-mcp list-tools
 crazydomains-domain-tools-mcp cli account --args '{"action":"balance"}'
 crazydomains-domain-tools-mcp call dns --args '{"action":"security_audit","domain":"example.com.au"}'
+```
+
+### MCP Client Configuration (`mcpServers`)
+
+```json
+{
+  "mcpServers": {
+    "crazydomains": {
+      "command": "/path/to/crazydomains-domain-tools-mcp",
+      "args": ["stdio"],
+      "env": {
+        "CRAZYDOMAINS_API_KEY": "your-api-key",
+        "CRAZYDOMAINS_MODE": "free-write"
+      }
+    }
+  }
+}
 ```
 
 ## Containers (Docker & Apple Container)
